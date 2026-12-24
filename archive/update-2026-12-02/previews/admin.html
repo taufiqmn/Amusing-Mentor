@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="admin">
+<head>
+<script>(function(){try{var m=localStorage.getItem("am-mode");if(!m)m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-mode",m);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · Amusing Mentor</title>
+<style>/* ===================================================================
+   AMUSING MENTOR — DESIGN SYSTEM
+   One system, four surfaces. Theme is set by [data-theme] on <html>.
+   Spacing is a strict 4px grid. Nothing is ad-hoc.
+   =================================================================== */
+
+:root{
+  /* --- spacing: 4px grid --- */
+  --s1:4px;  --s2:8px;  --s3:12px; --s4:16px; --s5:20px;
+  --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px; --s20:80px;
+
+  /* --- radius --- */
+  --r-sm:6px; --r:10px; --r-lg:14px; --r-xl:20px; --r-full:999px;
+
+  /* --- type scale (1.25 minor third) --- */
+  --t-xs:11px; --t-sm:13px; --t-base:14.5px; --t-md:16px;
+  --t-lg:19px; --t-xl:24px; --t-2xl:30px; --t-3xl:38px; --t-4xl:50px;
+
+  /* --- neutrals --- */
+  --n0:#ffffff; --n25:#fcfdfe; --n50:#f6f8fb; --n100:#eef1f6; --n150:#e4e9f0;
+  --n200:#d6dde8; --n300:#b6c1d1; --n400:#8c99ad; --n500:#667388;
+  --n600:#4b5668; --n700:#374052; --n800:#232b3a; --n900:#131926; --n950:#0a0e17;
+
+  /* --- semantic --- */
+  --good:#0f9d58; --good-bg:#e7f7ef;
+  --warn:#c2820a; --warn-bg:#fdf5e3;
+  --bad:#d6342c;  --bad-bg:#fdeceb;
+  --info:#2563eb; --info-bg:#e8f0fe;
+
+  /* --- elevation --- */
+  --sh-1:0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.04);
+  --sh-2:0 2px 4px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.07);
+  --sh-3:0 8px 16px rgba(16,24,40,.08), 0 16px 40px rgba(16,24,40,.10);
+  --sh-4:0 20px 48px rgba(16,24,40,.16);
+
+  --ease:cubic-bezier(.4,0,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+
+  --header-h:58px;
+  --maxw:1240px;
+}
+
+/* --- themes --- */
+[data-theme="home"]  { --brand:#4f46e5; --brand-600:#4338ca; --brand-700:#3730a3;
+                       --brand-50:#eef0ff; --brand-100:#e0e3ff; --brand-ink:#1e1b4b; }
+[data-theme="bracu"] { --brand:#1d4ed8; --brand-600:#1e40af; --brand-700:#1e3a8a;
+                       --brand-50:#eff5ff; --brand-100:#dbe8fe; --brand-ink:#0f2454; }
+[data-theme="ewu"]   { --brand:#047857; --brand-600:#036049; --brand-700:#064e3b;
+                       --brand-50:#ecfdf5; --brand-100:#d1fae5; --brand-ink:#052e22; }
+[data-theme="admin"] { --brand:#0f172a; --brand-600:#1e293b; --brand-700:#334155;
+                       --brand-50:#f1f5f9; --brand-100:#e2e8f0; --brand-ink:#020617; }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--n50); color:var(--n800);
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  font-size:var(--t-base); line-height:1.55;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.018em;font-weight:680}
+p{margin:0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--r-sm)}
+::selection{background:var(--brand-100);color:var(--brand-ink)}
+
+/* --- scrollbar --- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--n200);border-radius:var(--r-full);border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--n300);background-clip:content-box;border:3px solid transparent}
+
+/* ============================ LAYOUT ============================ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s4)}
+.stack{display:flex;flex-direction:column}
+.row{display:flex;align-items:center}
+.between{display:flex;align-items:center;justify-content:space-between}
+.gap1{gap:var(--s1)}.gap2{gap:var(--s2)}.gap3{gap:var(--s3)}
+.gap4{gap:var(--s4)}.gap6{gap:var(--s6)}.gap8{gap:var(--s8)}
+.grow{flex:1;min-width:0}
+.hide{display:none !important}
+
+/* ============================ HEADER ============================ */
+.hdr{
+  position:sticky;top:0;z-index:60;height:var(--header-h);
+  background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid var(--n150);
+}
+.hdr-in{max-width:var(--maxw);margin:0 auto;padding:0 var(--s4);height:100%;
+  display:flex;align-items:center;gap:var(--s4)}
+.logo{display:flex;align-items:center;gap:var(--s2);font-weight:760;
+  font-size:var(--t-md);letter-spacing:-.03em;color:var(--brand-ink);white-space:nowrap}
+.logo-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-700));
+  color:#fff;font-size:15px;box-shadow:var(--sh-1)}
+.space-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+  border-radius:var(--r-full);background:var(--brand-50);color:var(--brand-700);
+  font-size:var(--t-xs);font-weight:650;letter-spacing:.02em;
+  border:1px solid var(--brand-100)}
+
+/* ============================ SEARCH ============================ */
+.search{position:relative;flex:1;max-width:420px}
+.search input{width:100%;height:38px;padding:0 var(--s4) 0 38px;border-radius:var(--r-full);
+  border:1px solid transparent;background:var(--n100);font-size:var(--t-sm);
+  transition:background .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.search input:focus{outline:none;background:var(--n0);border-color:var(--brand);
+  box-shadow:0 0 0 4px var(--brand-50)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--n400);pointer-events:none}
+
+/* ============================ BUTTONS ============================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  height:38px;padding:0 var(--s4);border-radius:var(--r);font-size:var(--t-sm);
+  font-weight:620;border:1px solid var(--n200);background:var(--n0);color:var(--n700);
+  transition:transform .14s var(--ease-spring),box-shadow .18s var(--ease),
+             background .18s var(--ease),border-color .18s var(--ease);
+  white-space:nowrap;user-select:none}
+.btn:hover{background:var(--n50);border-color:var(--n300);box-shadow:var(--sh-1)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff;
+  box-shadow:0 1px 2px rgba(16,24,40,.1)}
+.btn-primary:hover{background:var(--brand-600);border-color:var(--brand-600);box-shadow:var(--sh-2)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--n600)}
+.btn-ghost:hover{background:var(--n100);border-color:transparent;box-shadow:none}
+.btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn-sm{height:31px;padding:0 var(--s3);font-size:var(--t-xs);border-radius:var(--r-sm)}
+.btn-lg{height:46px;padding:0 var(--s6);font-size:var(--t-md);border-radius:var(--r-lg)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* --- icon button with badge --- */
+.icon-btn{width:38px;height:38px;border-radius:var(--r-full);display:grid;place-items:center;
+  background:var(--n100);color:var(--n700);position:relative;
+  transition:background .18s var(--ease),transform .14s var(--ease-spring)}
+.icon-btn:hover{background:var(--n150)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:19px;height:19px}
+.dot{position:absolute;top:1px;right:1px;min-width:17px;height:17px;padding:0 4px;
+  border-radius:var(--r-full);background:var(--bad);color:#fff;font-size:10px;
+  font-weight:700;display:grid;place-items:center;border:2px solid var(--n0);
+  animation:pop .35s var(--ease-spring)}
+
+/* ============================ AVATAR ============================ */
+.av{border-radius:var(--r-full);display:grid;place-items:center;flex-shrink:0;
+  font-weight:680;color:#fff;letter-spacing:-.02em;user-select:none;
+  background:linear-gradient(135deg,var(--av1,#6366f1),var(--av2,#8b5cf6))}
+.av-24{width:24px;height:24px;font-size:10px}
+.av-32{width:32px;height:32px;font-size:12px}
+.av-38{width:38px;height:38px;font-size:14px}
+.av-44{width:44px;height:44px;font-size:15px}
+.av-56{width:56px;height:56px;font-size:19px}
+.av-ring{box-shadow:0 0 0 2px var(--n0),0 0 0 4px var(--brand)}
+.av-online::after{content:'';position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;
+  border-radius:50%;background:var(--good);border:2px solid var(--n0)}
+.av-wrap{position:relative;flex-shrink:0}
+
+/* ============================ CARD ============================ */
+.card{background:var(--n0);border:1px solid var(--n150);border-radius:var(--r-lg);
+  box-shadow:var(--sh-1)}
+.card-pad{padding:var(--s4)}
+.card-hover{transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out),
+            border-color .22s var(--ease)}
+.card-hover:hover{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:var(--n200)}
+.card-head{padding:var(--s3) var(--s4);border-bottom:1px solid var(--n100);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.card-title{font-size:var(--t-sm);font-weight:700;color:var(--n800);letter-spacing:-.01em}
+
+/* ============================ CHIP / BADGE ============================ */
+.chip{display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 11px;
+  border-radius:var(--r-full);background:var(--n100);color:var(--n600);
+  font-size:var(--t-xs);font-weight:620;white-space:nowrap;border:1px solid transparent;
+  transition:all .18s var(--ease)}
+.chip:hover{background:var(--n150);color:var(--n800)}
+.chip-on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip-on:hover{background:var(--brand-600);color:#fff}
+.chip-soft{background:var(--brand-50);color:var(--brand-700);border-color:var(--brand-100)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-sm);
+  font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.tag-good{background:var(--good-bg);color:var(--good)}
+.tag-warn{background:var(--warn-bg);color:var(--warn)}
+.tag-bad{background:var(--bad-bg);color:var(--bad)}
+.tag-info{background:var(--info-bg);color:var(--info)}
+.tag-neutral{background:var(--n100);color:var(--n600)}
+.tag-brand{background:var(--brand-50);color:var(--brand-700)}
+
+/* ============================ FORMS ============================ */
+.field{display:flex;flex-direction:column;gap:5px}
+.label{font-size:var(--t-xs);font-weight:680;color:var(--n600);letter-spacing:.02em}
+.hint{font-size:var(--t-xs);color:var(--n400);line-height:1.45}
+.input,.select,.textarea{width:100%;border:1px solid var(--n200);border-radius:var(--r);
+  background:var(--n0);padding:9px var(--s3);font-size:var(--t-sm);
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--brand);
+  box-shadow:0 0 0 4px var(--brand-50)}
+.textarea{resize:vertical;min-height:84px;line-height:1.6}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%238c99ad'%3E%3Cpath d='M4.5 6.5L8 10l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:32px}
+
+/* --- toggle --- */
+.toggle{position:relative;width:42px;height:24px;border-radius:var(--r-full);
+  background:var(--n300);transition:background .24s var(--ease);flex-shrink:0}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;
+  border-radius:50%;background:#fff;box-shadow:var(--sh-1);
+  transition:transform .26s var(--ease-spring)}
+.toggle.on{background:var(--good)}
+.toggle.on::after{transform:translateX(18px)}
+
+/* ============================ TABS ============================ */
+.tabs{display:flex;gap:var(--s1);border-bottom:1px solid var(--n150);overflow-x:auto;
+  scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;padding:var(--s3) var(--s4);font-size:var(--t-sm);font-weight:620;
+  color:var(--n500);white-space:nowrap;transition:color .18s var(--ease)}
+.tab:hover{color:var(--n800)}
+.tab.on{color:var(--brand)}
+.tab.on::after{content:'';position:absolute;left:var(--s3);right:var(--s3);bottom:-1px;
+  height:2.5px;border-radius:2px;background:var(--brand);animation:slideIn .28s var(--ease-out)}
+
+/* ============================ FEED ============================ */
+.feed-grid{display:grid;grid-template-columns:260px minmax(0,1fr) 304px;
+  gap:var(--s5);align-items:start;padding:var(--s5) 0}
+.rail{position:sticky;top:calc(var(--header-h) + var(--s5));display:flex;
+  flex-direction:column;gap:var(--s4)}
+
+.nav-item{display:flex;align-items:center;gap:var(--s3);padding:9px var(--s3);
+  border-radius:var(--r);font-size:var(--t-sm);font-weight:600;color:var(--n700);
+  transition:background .16s var(--ease),color .16s var(--ease)}
+.nav-item:hover{background:var(--n100)}
+.nav-item.on{background:var(--brand-50);color:var(--brand-700)}
+.nav-ico{width:32px;height:32px;border-radius:var(--r-sm);display:grid;place-items:center;
+  background:var(--n100);color:var(--n600);flex-shrink:0;font-size:15px}
+.nav-item.on .nav-ico{background:var(--brand);color:#fff}
+.nav-count{margin-left:auto;font-size:var(--t-xs);font-weight:700;color:var(--n400)}
+
+/* --- composer --- */
+.composer{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4)}
+.composer-fake{flex:1;height:40px;border-radius:var(--r-full);background:var(--n100);
+  display:flex;align-items:center;padding:0 var(--s4);color:var(--n500);
+  font-size:var(--t-sm);transition:background .18s var(--ease)}
+.composer-fake:hover{background:var(--n150)}
+.composer-acts{display:flex;border-top:1px solid var(--n100)}
+.composer-act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px;font-size:var(--t-sm);font-weight:620;color:var(--n600);
+  border-radius:var(--r-sm);margin:var(--s2);transition:background .16s var(--ease)}
+.composer-act:hover{background:var(--n100)}
+
+/* --- post --- */
+.post{margin-bottom:var(--s4);animation:riseIn .5s var(--ease-out) both}
+.post-head{display:flex;gap:var(--s3);padding:var(--s4) var(--s4) var(--s3)}
+.post-name{font-size:var(--t-sm);font-weight:700;color:var(--n900);letter-spacing:-.01em}
+.post-meta{font-size:var(--t-xs);color:var(--n400);display:flex;align-items:center;gap:5px;
+  margin-top:1px;flex-wrap:wrap}
+.post-body{padding:0 var(--s4) var(--s3);font-size:var(--t-base);line-height:1.62;
+  color:var(--n800);word-break:break-word}
+.post-stats{display:flex;align-items:center;justify-content:space-between;
+  padding:var(--s2) var(--s4);font-size:var(--t-xs);color:var(--n500);
+  border-bottom:1px solid var(--n100)}
+.post-acts{display:flex;padding:var(--s1) var(--s2)}
+.post-act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px;border-radius:var(--r-sm);font-size:var(--t-sm);font-weight:640;
+  color:var(--n600);transition:background .16s var(--ease),color .16s var(--ease)}
+.post-act:hover{background:var(--n100)}
+.post-act.on{color:var(--brand)}
+.post-act svg{width:17px;height:17px;transition:transform .32s var(--ease-spring)}
+.post-act.on svg{transform:scale(1.18)}
+
+/* --- request / offer card inside a post --- */
+.inset{margin:0 var(--s4) var(--s3);border:1px solid var(--n150);border-radius:var(--r);
+  overflow:hidden;background:var(--n25)}
+.inset-top{padding:var(--s3) var(--s4);display:flex;gap:var(--s4);align-items:center;
+  flex-wrap:wrap}
+.inset-stat{display:flex;flex-direction:column;gap:1px}
+.inset-stat b{font-size:var(--t-md);font-weight:720;color:var(--n900);letter-spacing:-.02em}
+.inset-stat span{font-size:10.5px;color:var(--n500);text-transform:uppercase;
+  letter-spacing:.04em;font-weight:620}
+.inset-bar{padding:var(--s3) var(--s4);border-top:1px solid var(--n150);
+  background:var(--n0);display:flex;gap:var(--s2);align-items:center}
+
+/* --- comments --- */
+.cmt{display:flex;gap:var(--s2);padding:var(--s2) var(--s4)}
+.cmt-bubble{background:var(--n100);border-radius:var(--r-lg);padding:7px var(--s3);
+  font-size:var(--t-sm);line-height:1.5}
+.cmt-bubble b{display:block;font-size:var(--t-xs);font-weight:700;color:var(--n900)}
+.cmt-acts{display:flex;gap:var(--s3);padding:3px var(--s3) 0;font-size:var(--t-xs);
+  font-weight:650;color:var(--n500)}
+
+/* ============================ RIGHT RAIL ============================ */
+.sug{display:flex;gap:var(--s3);padding:var(--s3);border-radius:var(--r);
+  transition:background .16s var(--ease)}
+.sug:hover{background:var(--n50)}
+.rail-title{font-size:var(--t-xs);font-weight:720;color:var(--n500);
+  text-transform:uppercase;letter-spacing:.07em;padding:0 var(--s1) var(--s2)}
+
+/* --- streak --- */
+.streak{display:flex;gap:5px}
+.streak i{flex:1;height:30px;border-radius:5px;background:var(--n150);position:relative;
+  overflow:hidden}
+.streak i.on{background:linear-gradient(180deg,var(--brand),var(--brand-700))}
+.streak i.on::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent)}
+
+/* ============================ TABLE ============================ */
+.tbl{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
+.tbl th{text-align:left;font-size:var(--t-xs);font-weight:700;color:var(--n500);
+  text-transform:uppercase;letter-spacing:.05em;padding:var(--s3) var(--s4);
+  background:var(--n50);border-bottom:1px solid var(--n150);white-space:nowrap}
+.tbl td{padding:var(--s3) var(--s4);border-bottom:1px solid var(--n100);vertical-align:top}
+.tbl tbody tr{transition:background .14s var(--ease)}
+.tbl tbody tr:hover{background:var(--n25)}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ============================ STAT ============================ */
+.stat{padding:var(--s4);border-radius:var(--r-lg);border:1px solid var(--n150);
+  background:var(--n0);transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.stat-k{font-size:var(--t-xs);font-weight:680;color:var(--n500);letter-spacing:.04em;
+  text-transform:uppercase}
+.stat-v{font-size:var(--t-2xl);font-weight:740;letter-spacing:-.035em;color:var(--n900);
+  margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat-s{font-size:var(--t-xs);color:var(--n500);margin-top:3px}
+.stat-warn{border-color:#f0d9a0;background:linear-gradient(180deg,var(--warn-bg),var(--n0))}
+.stat-bad{border-color:#f3bdb9;background:linear-gradient(180deg,var(--bad-bg),var(--n0))}
+.stat-good{border-color:#aee2c6;background:linear-gradient(180deg,var(--good-bg),var(--n0))}
+
+/* --- progress / meter --- */
+.meter{height:7px;border-radius:var(--r-full);background:var(--n150);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:var(--r-full);
+  background:linear-gradient(90deg,var(--brand),var(--brand-600));
+  animation:grow .9s var(--ease-out)}
+
+/* ============================ TOAST ============================ */
+.toasts{position:fixed;right:var(--s5);bottom:var(--s5);z-index:200;display:flex;
+  flex-direction:column;gap:var(--s2);pointer-events:none}
+.toast{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);
+  border-radius:var(--r);background:var(--n900);color:#fff;font-size:var(--t-sm);
+  font-weight:600;box-shadow:var(--sh-4);animation:toastIn .4s var(--ease-spring) both;
+  max-width:340px;pointer-events:auto}
+.toast.out{animation:toastOut .3s var(--ease) forwards}
+.toast-ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--good);flex-shrink:0;font-size:12px}
+
+/* ============================ PANEL / MODAL ============================ */
+.scrim{position:fixed;inset:0;background:rgba(10,14,23,.5);backdrop-filter:blur(3px);
+  z-index:150;animation:fade .24s var(--ease) both}
+.panel{position:fixed;top:calc(var(--header-h) + 6px);right:var(--s4);width:380px;
+  max-width:calc(100vw - var(--s8));max-height:72vh;overflow:auto;z-index:160;
+  background:var(--n0);border:1px solid var(--n150);border-radius:var(--r-lg);
+  box-shadow:var(--sh-4);animation:dropIn .26s var(--ease-out) both}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:160;
+  width:min(620px,calc(100vw - var(--s8)));max-height:86vh;overflow:auto;
+  background:var(--n0);border-radius:var(--r-xl);box-shadow:var(--sh-4);
+  animation:modalIn .3s var(--ease-out) both}
+
+.notif{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);
+  border-bottom:1px solid var(--n100);transition:background .16s var(--ease)}
+.notif:hover{background:var(--n50)}
+.notif.unread{background:var(--brand-50)}
+.notif.unread:hover{background:var(--brand-100)}
+
+/* ============================ MOBILE TABBAR ============================ */
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:80;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(16px);
+  border-top:1px solid var(--n150);padding:6px var(--s2) calc(6px + env(safe-area-inset-bottom))}
+.tabbar-in{display:flex}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:5px 0;border-radius:var(--r-sm);color:var(--n500);font-size:10px;font-weight:650;
+  position:relative;min-height:44px;transition:color .16s var(--ease)}
+.tb.on{color:var(--brand)}
+.tb svg{width:21px;height:21px}
+.tb .dot{top:-1px;right:50%;margin-right:-20px}
+
+/* ============================ ANIMATION ============================ */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes slideIn{from{transform:scaleX(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{width:0}}
+@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(26px) scale(.96)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}
+                   to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(13deg)}
+  40%{transform:rotate(-11deg)}60%{transform:rotate(7deg)}80%{transform:rotate(-5deg)}}
+.a-ring{animation:ring .7s var(--ease)}
+.a-float{animation:floaty 5s ease-in-out infinite}
+.skel{background:linear-gradient(90deg,var(--n100) 25%,var(--n150) 37%,var(--n100) 63%);
+  background-size:200% 100%;animation:shimmer 1.4s linear infinite;border-radius:var(--r-sm)}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .62s var(--ease-out),transform .62s var(--ease-out)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ============================ RESPONSIVE ============================ */
+@media (max-width:1100px){
+  .feed-grid{grid-template-columns:224px minmax(0,1fr)}
+  .rail-right{display:none}
+}
+@media (max-width:860px){
+  :root{--header-h:54px}
+  .feed-grid{grid-template-columns:minmax(0,1fr);gap:var(--s4);padding:var(--s3) 0}
+  .rail-left{display:none}
+  .tabbar{display:block}
+  body{padding-bottom:70px}
+  .hide-sm{display:none !important}
+  .wrap{padding:0 var(--s3)}
+  .panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:80vh;
+    border-radius:var(--r-xl) var(--r-xl) 0 0;animation:sheetIn .3s var(--ease-out) both}
+  @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+  .toasts{left:var(--s3);right:var(--s3);bottom:78px}
+  .toast{max-width:none}
+  .modal{width:calc(100vw - var(--s4));max-height:90vh}
+}
+@media (max-width:520px){
+  :root{--t-4xl:34px;--t-3xl:27px;--t-2xl:23px;--t-xl:19px}
+  .card-pad{padding:var(--s3)}
+  .post-head,.post-body,.post-stats{padding-left:var(--s3);padding-right:var(--s3)}
+  .inset{margin-left:var(--s3);margin-right:var(--s3)}
+  .only-wide{display:none !important}
+}
+
+/* ===================================================================
+   DARK MODE
+   Set data-mode="dark" on <html>. Only tokens change — no component
+   needs a dark variant, which is the whole point of a token system.
+   =================================================================== */
+html[data-mode="dark"]{
+  --n0:#121a27;  --n25:#151e2d; --n50:#0a0f18;  --n100:#1c2636; --n150:#263247;
+  --n200:#31405a; --n300:#445572; --n400:#6c7d9b; --n500:#90a1bf;
+  --n600:#aebcd6; --n700:#c9d4e6; --n800:#e3eaf5; --n900:#f2f6fc; --n950:#ffffff;
+
+  --good:#34d399; --good-bg:#0d2f22;
+  --warn:#fbbf24; --warn-bg:#352611;
+  --bad:#f87171;  --bad-bg:#3a1a1a;
+  --info:#60a5fa; --info-bg:#122440;
+
+  --sh-1:0 1px 2px rgba(0,0,0,.4), 0 1px 3px rgba(0,0,0,.3);
+  --sh-2:0 2px 4px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.4);
+  --sh-3:0 8px 16px rgba(0,0,0,.45), 0 16px 40px rgba(0,0,0,.5);
+  --sh-4:0 20px 48px rgba(0,0,0,.6);
+
+  color-scheme:dark;
+}
+html[data-mode="dark"][data-theme="home"] { --brand:#818cf8; --brand-600:#6366f1; --brand-700:#a5b4fc;
+  --brand-50:#1b1f3d; --brand-100:#262c54; --brand-ink:#c7cbff; }
+html[data-mode="dark"][data-theme="bracu"]{ --brand:#60a5fa; --brand-600:#3b82f6; --brand-700:#93c5fd;
+  --brand-50:#12243f; --brand-100:#1a3156; --brand-ink:#bfdbfe; }
+html[data-mode="dark"][data-theme="ewu"]  { --brand:#34d399; --brand-600:#10b981; --brand-700:#6ee7b7;
+  --brand-50:#0d2b22; --brand-100:#123b2f; --brand-ink:#a7f3d0; }
+html[data-mode="dark"][data-theme="admin"]{ --brand:#60a5fa; --brand-600:#3b82f6; --brand-700:#93c5fd;
+  --brand-50:#16202f; --brand-100:#1e2b3f; --brand-ink:#dbeafe; }
+
+html[data-mode="dark"] .hdr{background:rgba(18,26,39,.86)}
+html[data-mode="dark"] .tabbar{background:rgba(18,26,39,.94)}
+html[data-mode="dark"] .toast{background:#1c2636;border:1px solid var(--n200)}
+html[data-mode="dark"] .scrim{background:rgba(0,0,0,.66)}
+html[data-mode="dark"] .btn-primary{color:#0a0f18}
+html[data-mode="dark"] .chip-on{color:#0a0f18}
+html[data-mode="dark"] .av{color:#0a0f18}
+html[data-mode="dark"] .dot{border-color:var(--n0)}
+html[data-mode="dark"] .tag-good{background:var(--good-bg);color:var(--good)}
+html[data-mode="dark"] .tag-warn{background:var(--warn-bg);color:var(--warn)}
+html[data-mode="dark"] .tag-bad{background:var(--bad-bg);color:var(--bad)}
+html[data-mode="dark"] .tag-info{background:var(--info-bg);color:var(--info)}
+html[data-mode="dark"] .hero{
+  background:
+    radial-gradient(900px 440px at 12% -8%, #1e2250 0%, transparent 60%),
+    radial-gradient(760px 420px at 88% 8%, #12294d 0%, transparent 62%),
+    radial-gradient(620px 380px at 55% 104%, #241d4d 0%, transparent 64%),
+    linear-gradient(180deg,#0d1422,#0a0f18)}
+html[data-mode="dark"] .hero::after{
+  background-image:linear-gradient(var(--n150) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--n150) 1px,transparent 1px);opacity:.3}
+html[data-mode="dark"] .eyebrow{background:rgba(28,38,54,.8)}
+html[data-mode="dark"] h1.big em{
+  background:linear-gradient(100deg,#818cf8,#c4b5fd 55%,#60a5fa);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-mode="dark"] .stats-band{background:linear-gradient(135deg,#171d3a,#1e2a52 55%,#13284a)}
+html[data-mode="dark"] .cta{background:
+   radial-gradient(520px 260px at 50% 0%,rgba(255,255,255,.07),transparent 70%),
+   linear-gradient(135deg,#1e2a52,#2d3a7a 60%,#3b2d6e)}
+html[data-mode="dark"] .mock-url{background:var(--n100)}
+html[data-mode="dark"] .side{background:#070b12}
+html[data-mode="dark"] .skel{background:linear-gradient(90deg,var(--n100) 25%,var(--n200) 37%,var(--n100) 63%);
+  background-size:200% 100%}
+
+/* the switch itself */
+.mode-btn{position:relative;overflow:hidden}
+.mode-btn svg{transition:transform .5s var(--ease-spring),opacity .3s var(--ease)}
+.mode-btn .m-sun{position:absolute}
+html:not([data-mode="dark"]) .mode-btn .m-sun{opacity:0;transform:rotate(-80deg) scale(.4)}
+html:not([data-mode="dark"]) .mode-btn .m-moon{opacity:1;transform:none}
+html[data-mode="dark"] .mode-btn .m-sun{opacity:1;transform:none}
+html[data-mode="dark"] .mode-btn .m-moon{opacity:0;transform:rotate(80deg) scale(.4)}
+
+
+body{background:var(--n50)}
+.shell{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+.side{background:#0b1220;color:#cbd5e1;padding:var(--s4) var(--s3);
+  position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:var(--s2)}
+.side-brand{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) var(--s4);
+  font-weight:740;color:#fff;letter-spacing:-.02em}
+.side-grp{font-size:10px;font-weight:740;letter-spacing:.12em;text-transform:uppercase;
+  color:#64748b;padding:var(--s4) var(--s3) 5px}
+.side-item{display:flex;align-items:center;gap:var(--s3);padding:9px var(--s3);border-radius:var(--r);
+  font-size:var(--t-sm);font-weight:600;color:#cbd5e1;transition:background .16s,color .16s;
+  width:100%;text-align:left}
+.side-item:hover{background:#1e293b;color:#fff}
+.side-item.on{background:#2563eb;color:#fff;box-shadow:0 2px 10px rgba(37,99,235,.4)}
+.side-item .n{margin-left:auto;font-size:10.5px;font-weight:700;background:#ef4444;color:#fff;
+  min-width:19px;height:19px;border-radius:var(--r-full);display:grid;place-items:center;padding:0 5px}
+.side-item.on .n{background:rgba(255,255,255,.26)}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--n150);
+  padding:var(--s3) var(--s6);display:flex;align-items:center;gap:var(--s4)}
+.body{padding:var(--s6);max-width:1180px;width:100%}
+.h-sec{font-size:var(--t-xl);letter-spacing:-.03em;color:var(--n950)}
+.p-sec{color:var(--n500);font-size:var(--t-sm);margin-top:3px;max-width:640px;line-height:1.6}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4)}
+
+.set-row{display:grid;grid-template-columns:1fr 230px 70px;gap:var(--s4);align-items:start;
+  padding:var(--s4);border-bottom:1px solid var(--n100)}
+.set-row:hover{background:var(--n25)}
+.set-key{font-size:10.5px;color:var(--n400);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.uni-row{display:flex;align-items:center;gap:var(--s4);padding:var(--s4);
+  border-bottom:1px solid var(--n100)}
+.uni-badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:14px;letter-spacing:-.03em}
+
+.rule{display:flex;gap:var(--s3);padding:var(--s4);border-radius:var(--r);
+  background:var(--info-bg);border:1px solid #c7dafd;font-size:var(--t-sm);
+  color:#1e40af;line-height:1.6}
+.rule-warn{background:var(--warn-bg);border-color:#f0dcae;color:#7a5a12}
+
+.matrix{width:100%;border-collapse:collapse;font-size:var(--t-sm);margin-top:var(--s4)}
+.matrix th,.matrix td{padding:var(--s3);border:1px solid var(--n150);text-align:center}
+.matrix th{background:var(--n50);font-size:var(--t-xs);text-transform:uppercase;
+  letter-spacing:.04em;color:var(--n500);font-weight:700}
+.matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:650}
+.yes{color:var(--good);font-weight:740}
+.no{color:var(--bad);font-weight:740}
+
+.wiz-step{display:flex;gap:var(--s3);padding:var(--s3) 0}
+.wiz-n{width:26px;height:26px;border-radius:50%;background:var(--n100);color:var(--n500);
+  display:grid;place-items:center;font-size:var(--t-xs);font-weight:740;flex-shrink:0}
+.wiz-step.done .wiz-n{background:var(--good);color:#fff}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:238px;z-index:100;transform:translateX(-100%);
+    transition:transform .3s var(--ease-out)}
+  .side.open{transform:none}
+  .grid4,.grid3,.grid2{grid-template-columns:1fr 1fr}
+  .body{padding:var(--s4)}
+  .set-row{grid-template-columns:1fr;gap:var(--s2)}
+}
+@media(max-width:560px){ .grid4,.grid3,.grid2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="side" id="side">
+    <div class="side-brand"><span class="logo-mark" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">✦</span>
+      Admin</div>
+
+    <div class="side-grp">Overview</div>
+    <button class="side-item on" data-go="dash"><span id="s1"></span>Dashboard</button>
+    <button class="side-item" data-go="audit"><span id="s9"></span>Audit log</button>
+
+    <div class="side-grp">Money</div>
+    <button class="side-item" data-go="pay"><span id="s2"></span>Payments<span class="n">7</span></button>
+    <button class="side-item" data-go="cash"><span id="s3"></span>Cash-outs<span class="n">3</span></button>
+    <button class="side-item" data-go="ref"><span id="s4"></span>Refunds<span class="n">2</span></button>
+
+    <div class="side-grp">Platform</div>
+    <button class="side-item" data-go="uni"><span id="s5"></span>Universities</button>
+    <button class="side-item" data-go="enrol"><span id="s6"></span>Enrolments</button>
+    <button class="side-item" data-go="users"><span id="s7"></span>Users &amp; verification<span class="n">5</span></button>
+    <button class="side-item" data-go="mod"><span id="s10"></span>Feed moderation<span class="n">4</span></button>
+
+    <div class="side-grp">Configuration</div>
+    <button class="side-item" data-go="set"><span id="s8"></span>Settings</button>
+    <button class="side-item" data-go="nav"><span id="s11"></span>Navigation rules</button>
+
+    <div class="grow"></div>
+    <div style="padding:var(--s3);border-radius:var(--r);background:#1e293b;margin-top:var(--s4)">
+      <div style="font-size:var(--t-xs);color:#94a3b8">Signed in as</div>
+      <div style="font-size:var(--t-sm);font-weight:680;color:#fff;margin-top:2px">Taufiq · Owner</div>
+      <div style="font-size:10.5px;color:#64748b;margin-top:3px">Full access · can release payouts</div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn hide-sm" onclick="document.getElementById('side').classList.toggle('open')"
+              style="display:none" id="burger"><span id="bi"></span></button>
+      <div class="search" style="max-width:360px"><input placeholder="Search anything — TrxID, student, course…"><span id="ti"></span></div>
+      <div class="grow"></div>
+      <span class="tag tag-good hide-sm" id="healthTag">Ledger healthy</span>
+      <span id="modeHost"></span>
+      <button class="btn btn-sm" onclick="runJobs(this)">Run scheduled jobs</button>
+    </div>
+
+    <div class="body" id="view"></div>
+  </div>
+</div>
+
+<div class="toasts"></div>
+<div class="modal hide" id="modal"></div>
+
+<script>/* =================== shared behaviour =================== */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* --- icon set (inline, no network) --- */
+const ICO = {
+  search:'<circle cx="7.5" cy="7.5" r="5.2"/><path d="M11.4 11.4L15 15"/>',
+  bell:'<path d="M10 3a5 5 0 00-5 5c0 4-1.5 5-1.5 5h13S15 12 15 8a5 5 0 00-5-5z"/><path d="M8.6 16a1.6 1.6 0 002.8 0"/>',
+  home:'<path d="M3 8.5L10 3l7 5.5V16a1 1 0 01-1 1h-3.5v-5h-5v5H4a1 1 0 01-1-1z"/>',
+  feed:'<rect x="3" y="3" width="14" height="14" rx="2.5"/><path d="M6.5 8h7M6.5 11.5h4.5"/>',
+  users:'<circle cx="7.5" cy="7" r="2.8"/><path d="M3 16c0-2.5 2-4.2 4.5-4.2S12 13.5 12 16"/><circle cx="14" cy="7.8" r="2.1"/><path d="M13 12c2.2 0 4 1.5 4 4"/>',
+  book:'<path d="M4 4h5a2 2 0 012 2v10a1.6 1.6 0 00-1.6-1.6H4z"/><path d="M16 4h-5a2 2 0 00-2 2v10a1.6 1.6 0 011.6-1.6H16z"/>',
+  wallet:'<rect x="3" y="5" width="14" height="11" rx="2.2"/><path d="M3 8.5h14"/><circle cx="13.6" cy="12.2" r="1.1"/>',
+  chat:'<path d="M17 9.8c0 3.3-3.1 6-7 6a8 8 0 01-2.4-.35L4 17l1.1-2.9A5.7 5.7 0 013 9.8c0-3.3 3.1-6 7-6s7 2.7 7 6z"/>',
+  like:'<path d="M5 17V9h2.2l2.1-4.6a1.4 1.4 0 012.6.9L11.3 9H15a1.6 1.6 0 011.55 2l-1.3 5A1.8 1.8 0 0113.5 17z"/><rect x="2.6" y="9" width="2.6" height="8" rx=".9"/>',
+  share:'<path d="M13 7V4.5L18 9l-5 4.5V11c-4 0-6 1.3-7.2 4C5.6 10.4 8 7.4 13 7z"/>',
+  plus:'<path d="M10 4.5v11M4.5 10h11"/>',
+  check:'<path d="M4.5 10.5l3.6 3.5L15.5 6.5"/>',
+  x:'<path d="M5 5l10 10M15 5L5 15"/>',
+  clock:'<circle cx="10" cy="10" r="7"/><path d="M10 6v4.2l2.8 1.8"/>',
+  pin:'<path d="M10 17s5.5-5 5.5-9A5.5 5.5 0 005 8c0 4 5 9 5 9z"/><circle cx="10" cy="8" r="2"/>',
+  star:'<path d="M10 3.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L3.2 8.2l4.7-.7z"/>',
+  video:'<rect x="2.6" y="5" width="10" height="10" rx="2.2"/><path d="M12.6 9l4.8-2.6v7.2L12.6 11z"/>',
+  bolt:'<path d="M11.5 2.5L4.5 11h4l-.5 6.5L15.5 9h-4z"/>',
+  shield:'<path d="M10 3l6 2.2v4.4c0 4-2.6 6.4-6 7.4-3.4-1-6-3.4-6-7.4V5.2z"/><path d="M7.6 10l1.8 1.8L12.6 8.4"/>',
+  gear:'<circle cx="10" cy="10" r="2.6"/><path d="M10 2.6v2M10 15.4v2M17.4 10h-2M4.6 10h-2M15.2 4.8l-1.4 1.4M6.2 13.8l-1.4 1.4M15.2 15.2l-1.4-1.4M6.2 6.2L4.8 4.8"/>',
+  chart:'<path d="M3.5 16.5h13"/><rect x="5" y="9" width="2.6" height="5.5" rx=".8"/><rect x="9" y="5.5" width="2.6" height="9" rx=".8"/><rect x="13" y="11" width="2.6" height="3.5" rx=".8"/>',
+  arrow:'<path d="M4 10h11M11 6l4 4-4 4"/>',
+  menu:'<path d="M4 6h12M4 10h12M4 14h12"/>',
+  filter:'<path d="M3.5 5h13M6 10h8M8.5 15h3"/>',
+  flag:'<path d="M5 17V4"/><path d="M5 4.8h8.5l-1.6 3 1.6 3H5z"/>',
+  building:'<rect x="4" y="3.5" width="12" height="13" rx="1.6"/><path d="M7.2 7h2M11 7h2M7.2 10h2M11 10h2M8.8 16.5v-3h2.4v3"/>',
+};
+const icon = (n, w = 18) =>
+  `<svg viewBox="0 0 20 20" width="${w}" height="${w}" fill="none" stroke="currentColor"
+     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO[n] || ''}</svg>`;
+const iconFill = (n, w = 18) =>
+  `<svg viewBox="0 0 20 20" width="${w}" height="${w}" fill="currentColor">${ICO[n] || ''}</svg>`;
+
+/* --- deterministic avatar colour from a name --- */
+const PAIRS = [['#6366f1','#8b5cf6'],['#0ea5e9','#2563eb'],['#f59e0b','#ef4444'],
+  ['#10b981','#059669'],['#ec4899','#be185d'],['#14b8a6','#0891b2'],
+  ['#f97316','#ea580c'],['#8b5cf6','#6d28d9'],['#64748b','#334155']];
+function avatar(name, size = 38, extra = '') {
+  let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const [a, b] = PAIRS[h % PAIRS.length];
+  const ini = name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  return `<div class="av av-${size} ${extra}" style="--av1:${a};--av2:${b}">${ini}</div>`;
+}
+
+/* --- toast --- */
+function toast(msg, kind = 'good') {
+  let host = $('.toasts');
+  if (!host) { host = document.createElement('div'); host.className = 'toasts'; document.body.appendChild(host); }
+  const colors = { good:'var(--good)', info:'var(--info)', bad:'var(--bad)', warn:'var(--warn)' };
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-ico" style="background:${colors[kind]}">${icon('check',13)}</span><span>${msg}</span>`;
+  host.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 2900);
+}
+
+/* --- reveal on scroll --- */
+function initReveal() {
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -40px' });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = `${Math.min(i * 55, 420)}ms`; io.observe(el); });
+}
+
+/* --- count-up --- */
+function countUp(el, to, suffix = '', ms = 1100) {
+  const t0 = performance.now();
+  const step = (t) => {
+    const p = Math.min((t - t0) / ms, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(to * e).toLocaleString('en-US') + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function initCounters() {
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      countUp(el, +el.dataset.count, el.dataset.suffix || '');
+      io.unobserve(el);
+    }
+  }), { threshold: .5 });
+  $$('[data-count]').forEach(el => io.observe(el));
+}
+
+/* --- like / apply --- */
+function wireFeed() {
+  $$('[data-like]').forEach(btn => btn.addEventListener('click', () => {
+    const on = btn.classList.toggle('on');
+    const n = btn.querySelector('[data-n]');
+    const row = btn.closest('.card')?.querySelector('[data-likecount]');
+    if (n) n.textContent = on ? 'Helpful' : 'Helpful';
+    if (row) {
+      const cur = +row.dataset.likecount + (on ? 1 : -1);
+      row.dataset.likecount = cur;
+      row.textContent = `${cur} found this helpful`;
+    }
+    btn.querySelector('svg')?.animate(
+      [{ transform:'scale(1)' }, { transform:'scale(1.4)' }, { transform:'scale(1)' }],
+      { duration: 340, easing:'cubic-bezier(.34,1.56,.64,1)' });
+  }));
+
+  $$('[data-apply]').forEach(btn => btn.addEventListener('click', () => {
+    if (btn.dataset.done) return;
+    btn.dataset.done = '1';
+    btn.classList.remove('btn-primary'); btn.classList.add('btn');
+    btn.innerHTML = `${icon('check',15)} Applied`;
+    btn.style.color = 'var(--good)'; btn.style.borderColor = 'var(--good)';
+    toast(btn.dataset.apply || 'Application sent');
+    bumpBell();
+  }));
+
+  $$('[data-comment]').forEach(btn => btn.addEventListener('click', () => {
+    const box = btn.closest('.card').querySelector('[data-cmtbox]');
+    if (!box) return;
+    box.classList.toggle('hide');
+    if (!box.classList.contains('hide')) box.querySelector('input')?.focus();
+  }));
+
+  $$('[data-cmtbox] input').forEach(inp => inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !inp.value.trim()) return;
+    const list = inp.closest('[data-cmtbox]').previousElementSibling;
+    const el = document.createElement('div');
+    el.className = 'cmt';
+    el.innerHTML = `${avatar('You',32)}<div><div class="cmt-bubble"><b>You</b>${inp.value}</div>
+      <div class="cmt-acts"><span>Helpful</span><span>Reply</span><span style="color:var(--n400)">now</span></div></div>`;
+    list?.appendChild(el);
+    inp.value = '';
+    toast('Comment posted', 'info');
+  }));
+}
+
+/* --- notification bell --- */
+let bellCount = 0;
+function bumpBell() {
+  const b = $('[data-bell]'); if (!b) return;
+  bellCount++;
+  let d = b.querySelector('.dot');
+  if (!d) { d = document.createElement('span'); d.className = 'dot'; b.appendChild(d); }
+  d.textContent = (+(d.dataset.base || 0) + bellCount);
+  b.classList.remove('a-ring'); void b.offsetWidth; b.classList.add('a-ring');
+}
+
+/* --- generic panel toggle --- */
+function wirePanels() {
+  $$('[data-panel]').forEach(trigger => trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const id = trigger.dataset.panel;
+    const p = document.getElementById(id);
+    if (!p) return;
+    const open = !p.classList.contains('hide');
+    $$('.panel').forEach(x => x.classList.add('hide'));
+    $('.scrim')?.remove();
+    if (open) return;
+    p.classList.remove('hide');
+    const sc = document.createElement('div');
+    sc.className = 'scrim';
+    sc.onclick = () => { p.classList.add('hide'); sc.remove(); };
+    document.body.appendChild(sc);
+  }));
+  $$('[data-close]').forEach(b => b.addEventListener('click', () => {
+    b.closest('.panel,.modal')?.classList.add('hide');
+    $('.scrim')?.remove();
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { $$('.panel,.modal').forEach(x => x.classList.add('hide')); $('.scrim')?.remove(); }
+  });
+}
+
+/* --- tabs --- */
+function wireTabs() {
+  $$('[data-tabs]').forEach(group => {
+    const tabs = $$('.tab', group);
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('on'));
+      t.classList.add('on');
+      const target = t.dataset.tab;
+      if (!target) return;
+      $$(`[data-pane]`).forEach(p => {
+        if (p.dataset.group !== group.dataset.tabs) return;
+        p.classList.toggle('hide', p.dataset.pane !== target);
+      });
+    }));
+  });
+}
+
+/* --- toggles --- */
+function wireToggles() {
+  $$('.toggle').forEach(t => t.addEventListener('click', () => {
+    t.classList.toggle('on');
+    if (t.dataset.label) toast(`${t.dataset.label} ${t.classList.contains('on') ? 'on' : 'off'}`, 'info');
+  }));
+}
+
+function boot() { initReveal(); initCounters(); wireFeed(); wirePanels(); wireTabs(); wireToggles(); }
+document.addEventListener('DOMContentLoaded', boot);
+
+/* =================== dark mode =================== */
+const MODE_KEY = 'am-mode';
+function applyMode(m){
+  document.documentElement.setAttribute('data-mode', m);
+  try { localStorage.setItem(MODE_KEY, m); } catch {}
+  document.querySelectorAll('[data-modelabel]').forEach(
+    el => el.textContent = m === 'dark' ? 'Light mode' : 'Dark mode');
+}
+function initMode(){
+  let m = null;
+  try { m = localStorage.getItem(MODE_KEY); } catch {}
+  if (!m) m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  applyMode(m);
+  // follow the system only while the user has not chosen
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    let saved = null; try { saved = localStorage.getItem(MODE_KEY); } catch {}
+    if (!saved) applyMode(e.matches ? 'dark' : 'light');
+  });
+}
+function toggleMode(){
+  const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+  applyMode(next);
+  toast(next === 'dark' ? 'Dark mode on' : 'Light mode on', 'info');
+}
+const ICO_SUN  = '<circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v2M10 15.8v2M17.8 10h-2M4.2 10h-2M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4M15.5 15.5l-1.4-1.4M5.9 5.9L4.5 4.5"/>';
+const ICO_MOON = '<path d="M16 11.6A6.5 6.5 0 018.4 4a6.8 6.8 0 103.2 12.8 6.8 6.8 0 004.4-5.2z"/>';
+function modeButton(cls){
+  return `<button class="icon-btn mode-btn ${cls||''}" onclick="toggleMode()" title="Day / night">
+    <svg class="m-moon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO_MOON}</svg>
+    <svg class="m-sun" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO_SUN}</svg>
+  </button>`;
+}
+initMode();
+</script>
+<script>
+const put=(id,h)=>{const e=document.getElementById(id); if(e) e.innerHTML=h;};
+[['s1','chart'],['s2','wallet'],['s3','arrow'],['s4','flag'],['s5','building'],
+ ['s6','book'],['s7','users'],['s8','gear'],['s9','clock'],['s10','shield'],['s11','pin']]
+ .forEach(([id,n])=>put(id,icon(n,17)));
+put('ti',icon('search',16)); put('bi',icon('menu'));
+document.getElementById('modeHost').outerHTML = modeButton();
+
+/* ===================== DATA ===================== */
+const UNIS=[
+ {slug:'bracu',name:'BRAC University',dom:'g.bracu.ac.bd, bracu.ac.bd',c:'#1d4ed8',c2:'#1e3a8a',
+  mentors:148,courses:96,students:1240,live:true,terms:'Spring · Summer · Fall'},
+ {slug:'ewu',name:'East West University',dom:'ewubd.edu',c:'#047857',c2:'#064e3b',
+  mentors:112,courses:78,students:910,live:true,terms:'Spring · Summer · Fall'},
+ {slug:'nsu',name:'North South University',dom:'northsouth.edu',c:'#7c3aed',c2:'#5b21b6',
+  mentors:0,courses:0,students:0,live:false,terms:'Not configured'},
+];
+
+const PAYMENTS=[
+ {s:'Mehjabin Chowdhury',u:'bracu',c:'CSE220',trx:'BGH7K2L9QP',amt:2847,inv:2847,st:'under_review',
+  checks:[1,1,1,1,1,0,1,1],matched:false,when:'12m ago'},
+ {s:'Shahriar Islam',u:'ewu',c:'CSE207',trx:'9KD2MX4P1A',amt:2416,inv:2416,st:'provisional',
+  checks:[1,1,1,1,1,0,1,1],matched:false,when:'38m ago'},
+ {s:'Arif Mahmud',u:'bracu',c:'MAT216',trx:'TRX88B3C7',amt:1900,inv:1947,st:'flagged',
+  checks:[1,1,0,1,1,0,1,1],matched:false,when:'1h ago'},
+ {s:'Rumana Akter',u:'ewu',c:'MAT110',trx:'PQ5R8T2W6N',amt:1780,inv:1780,st:'verified',
+  checks:[1,1,1,1,1,1,1,1],matched:true,when:'2h ago'},
+];
+
+const CASHOUTS=[
+ {m:'Rafi Hasan',u:'bracu',amt:4200,avail:5180,state:'requested',sess:38,num:'01722•••456',when:'25m'},
+ {m:'Farhana Sultana',u:'ewu',amt:3100,avail:3100,state:'approved',sess:31,num:'01855•••901',when:'3h',
+  approvedBy:'Taufiq (you)'},
+ {m:'Tanvir Ahmed',u:'bracu',amt:900,avail:2450,state:'requested',sess:19,num:'01611•••233',when:'6h'},
+];
+
+const REFUNDS=[
+ {s:'Nabila Hossain',u:'bracu',c:'ENG102',amt:1200,done:2,tot:8,state:'requested',
+  reason:'Mentor missed two classes without notice',cat:'no_show'},
+ {s:'Sadia Noor',u:'ewu',c:'BUS201',amt:2400,done:0,tot:6,state:'under_review',
+  reason:'Course never started, mentor unresponsive',cat:'ghosting',note:'Needs second approver'},
+];
+
+const SETTINGS=[
+ {g:'Trial',k:'trial.classes_default',l:'Trial classes granted',t:'int',v:2,min:0,max:10,u:'classes',
+  d:'How many free classes a new enrolment gets. Counted in classes, not days.'},
+ {g:'Trial',k:'trial.classes_max',l:'Trial classes hard ceiling',t:'int',v:3,min:0,max:10,u:'classes',
+  d:'Nobody — not even an admin granting an extension — can exceed this.'},
+ {g:'Trial',k:'trial.lifetime_max_per_student',l:'Lifetime trials per student',t:'int',v:2,u:'trials',
+  d:'Stops trial farming with throwaway accounts.'},
+ {g:'Trial',k:'trial.mentor_pay_per_trial_class',l:'Mentor pay per trial class',t:'int',v:150,u:'BDT',
+  d:'So trials are not unpaid labour. 0 disables.'},
+ {g:'Payout',k:'payout.release_mode',l:'Earnings release mode',t:'enum',v:'hybrid',
+  opts:['on_completion','fractional','hybrid'],danger:true,
+  d:'on_completion = withdraw only when the course finishes. fractional = each class releases as it completes. hybrid = a share per class, rest at completion.'},
+ {g:'Payout',k:'payout.fractional_release_percent',l:'Hybrid: released per class',t:'int',v:70,
+  min:0,max:100,u:'%',d:'The rest is held until the course is marked complete.'},
+ {g:'Payout',k:'payout.dispute_window_hours',l:'Dispute window per class',t:'int',v:72,u:'hours',
+  d:'Earnings are frozen this long after a class so the student can raise an issue.'},
+ {g:'Payout',k:'payout.cashout_requires_course_complete',l:'Cash-out needs completed course',
+  t:'bool',v:false,d:'Stricter gate on top of the release mode.'},
+ {g:'Payout',k:'payout.min_cashout_first',l:'Minimum for a first cash-out',t:'int',v:200,u:'BDT',
+  d:'Lower, so a new mentor gets paid once quickly.'},
+ {g:'Payment',k:'payment.daily_receive_cap',l:'Daily receive cap',t:'int',v:30000,u:'BDT',danger:true,
+  d:'Your bKash limit. The dashboard warns as the day approaches it.'},
+ {g:'Payment',k:'payment.auto_verify_enabled',l:'Auto-verify clean payments',t:'bool',v:true,
+  d:'Approve automatically when all eight checks pass.'},
+ {g:'Payment',k:'payment.provisional_access_enabled',l:'Access before reconciliation',t:'bool',v:true,
+  danger:true,d:'Student gets in immediately; revoked if the TrxID never matches.'},
+ {g:'Refund',k:'refund.default_source',l:'Default refund source',t:'enum',v:'escrow_then_pending',
+  opts:['escrow_only','escrow_then_pending','escrow_then_available','platform_absorbs'],danger:true,
+  d:'Where the money comes from, in order.'},
+ {g:'Refund',k:'refund.second_approver_above',l:'Second approver needed above',t:'int',v:2000,u:'BDT',
+  d:'Large refunds require two different admins.'},
+ {g:'Ops',k:'ops.segregation_of_duties',l:'Approver cannot release payouts',t:'bool',v:true,danger:true,
+  d:'Strongly recommended on. Off lets one person both confirm money in and send money out.'},
+ {g:'Ops',k:'ops.new_enrolments_enabled',l:'Allow new enrolments',t:'bool',v:true,d:''},
+ {g:'Ops',k:'ops.maintenance_mode',l:'Maintenance mode',t:'bool',v:false,danger:true,
+  d:'Blocks all student and mentor writes.'},
+ {g:'Guardian',k:'guardian.block_before_payment',l:'Block contact exchange before payment',t:'bool',v:true,
+  d:'Phone numbers, emails and social handles are blocked in chat.'},
+ {g:'Guardian',k:'guardian.strikes_before_suspension',l:'Strikes before suspension',t:'int',v:3,u:'strikes',d:''},
+ {g:'Spaces',k:'spaces.cross_space_browsing',l:'Allow cross-space browsing',t:'bool',v:false,danger:true,
+  d:'Off: a student in one university space cannot see or reach another. This is what keeps BRACU and EWU separate.'},
+ {g:'Spaces',k:'spaces.home_reachable_from_space',l:'Home reachable from inside a space',t:'bool',v:false,
+  d:'Off: once signed in to a space, the public home page is not linked from the app.'},
+ {g:'Feature',k:'features.group_classes',l:'Group classes',t:'bool',v:true,d:''},
+ {g:'Feature',k:'features.quizzes',l:'Quizzes',t:'bool',v:true,d:''},
+ {g:'Feature',k:'features.gpa_tracker',l:'GPA tracker',t:'bool',v:false,d:''},
+];
+
+const AUDIT=[
+ {w:'Taufiq (owner)',a:'cashout.paid',t:'Farhana Sultana',amt:'৳3,100',r:'bKash TrxID 8HJ2K9',when:'14m'},
+ {w:'system',a:'payment.verify',t:'Rumana Akter',amt:'৳1,780',r:'auto: matched on reconciliation',when:'2h'},
+ {w:'Taufiq (owner)',a:'setting.set',t:'payout.release_mode',amt:'',r:'on_completion → hybrid',when:'5h'},
+ {w:'Nabila (admin)',a:'refund.first_approval',t:'Nabila Hossain',amt:'৳1,200',r:'awaiting 2nd approver',when:'1d'},
+ {w:'system',a:'ledger.invariant_check',t:'system',amt:'',r:'all invariants hold',when:'1d'},
+ {w:'Taufiq (owner)',a:'enrolment.grant_trial',t:'Mehjabin Chowdhury',amt:'',r:'goodwill — 1 extra class',when:'2d'},
+];
+
+/* ===================== VIEWS ===================== */
+const money=n=>'৳'+n.toLocaleString('en-US');
+const CHECKNAMES=['format','unique','amount','sender','timing','statement','screenshot','risk'];
+
+const V={};
+
+V.dash=()=>`
+  <h1 class="h-sec">Dashboard</h1>
+  <p class="p-sec">Everything that needs a decision, and where the money is right now.</p>
+
+  <div class="grid4" style="margin-top:var(--s5)">
+    ${stat('Payments to review',7,'3 flagged','warn')}
+    ${stat('Cash-outs to send',2,'৳7,300 queued','bad')}
+    ${stat('Refunds pending',2,'1 needs 2nd approver','warn')}
+    ${stat('Classes to settle',14,'window closing today')}
+  </div>
+
+  <div class="grid4" style="margin-top:var(--s4)">
+    ${stat('Held in escrow','৳184,200','student money, unearned')}
+    ${stat('Mentor earnings held','৳71,450','not yet withdrawable')}
+    ${stat('Mentor withdrawable','৳38,900','can be cashed out')}
+    ${stat('Platform revenue','৳46,310','this term','good')}
+  </div>
+
+  <div class="grid2" style="margin-top:var(--s5)">
+    <div class="card">
+      <div class="card-head"><span class="card-title">bKash daily cap</span>
+        <span class="tag tag-warn">78% used</span></div>
+      <div class="card-pad">
+        <div class="between" style="margin-bottom:var(--s2)">
+          <span style="font-size:var(--t-2xl);font-weight:760;letter-spacing:-.03em">৳23,400</span>
+          <span style="color:var(--n500);font-size:var(--t-sm)">of ৳30,000</span>
+        </div>
+        <div class="meter"><i style="width:78%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></i></div>
+        <p class="hint" style="margin-top:var(--s3)">
+          Registration week concentrates payments into a few days. At this rate today's
+          payments will start failing around 6 PM. Switch affected students to instalments.</p>
+        <button class="btn btn-sm" style="margin-top:var(--s3)"
+          onclick="go('set');toast('Jump to payment settings','info')">Adjust cap &amp; instalments</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Receipts, last 7 days</span></div>
+      <div class="card-pad">
+        ${[['Mon',12400],['Tue',18900],['Wed',23400],['Thu',9800],['Fri',14200],['Sat',6400],['Sun',3100]]
+          .map(([d,v])=>`<div class="row gap3" style="padding:4px 0">
+            <span style="width:34px;font-size:var(--t-xs);color:var(--n500)">${d}</span>
+            <div class="meter grow"><i style="width:${v/30000*100}%"></i></div>
+            <span style="width:62px;text-align:right;font-size:var(--t-xs);font-variant-numeric:tabular-nums">
+              ${money(v)}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:var(--s5)">
+    <div class="card-head"><span class="card-title">Space health</span></div>
+    <table class="tbl">
+      <thead><tr><th>Space</th><th>Mentors</th><th>Students</th><th>Courses covered</th>
+        <th>Unmet demand</th><th>Status</th></tr></thead>
+      <tbody>
+        ${UNIS.map(u=>`<tr>
+          <td><div class="row gap3"><span class="uni-badge" style="width:30px;height:30px;font-size:11px;
+            background:linear-gradient(135deg,${u.c},${u.c2})">${u.slug.slice(0,2).toUpperCase()}</span>
+            <b>${u.name}</b></div></td>
+          <td class="num">${u.mentors||'—'}</td><td class="num">${u.students||'—'}</td>
+          <td class="num">${u.courses||'—'}</td>
+          <td class="num">${u.live?(u.slug==='bracu'?'13 codes':'9 codes'):'—'}</td>
+          <td><span class="tag ${u.live?'tag-good':'tag-neutral'}">${u.live?'Live':'Draft'}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+
+function stat(k,v,s,tone){return `<div class="stat ${tone?'stat-'+tone:''}">
+  <div class="stat-k">${k}</div><div class="stat-v">${v}</div>
+  ${s?`<div class="stat-s">${s}</div>`:''}</div>`}
+
+/* --------------------- UNIVERSITIES --------------------- */
+V.uni=()=>`
+  <div class="between" style="flex-wrap:wrap;gap:var(--s3)">
+    <div><h1 class="h-sec">Universities</h1>
+      <p class="p-sec">Each university is a separate space: its own feed, mentors, course catalogue,
+        semester calendar and theme — all on one codebase.</p></div>
+    <button class="btn btn-primary" onclick="addUni()">${icon('plus',16)} Add university</button>
+  </div>
+
+  <div class="card" style="margin-top:var(--s5)">
+    ${UNIS.map(u=>`
+      <div class="uni-row">
+        <span class="uni-badge" style="background:linear-gradient(135deg,${u.c},${u.c2})">
+          ${u.slug.slice(0,2).toUpperCase()}</span>
+        <div class="grow">
+          <div class="row gap2" style="flex-wrap:wrap">
+            <b style="font-size:var(--t-md)">${u.name}</b>
+            <span class="tag ${u.live?'tag-good':'tag-neutral'}">${u.live?'Live':'Draft'}</span>
+            <code class="set-key">/${u.slug}</code>
+          </div>
+          <div style="font-size:var(--t-xs);color:var(--n500);margin-top:3px">
+            ${u.dom} · ${u.terms}</div>
+          <div class="row gap4" style="margin-top:7px">
+            <span style="font-size:var(--t-xs);color:var(--n600)"><b>${u.mentors}</b> mentors</span>
+            <span style="font-size:var(--t-xs);color:var(--n600)"><b>${u.courses}</b> courses</span>
+            <span style="font-size:var(--t-xs);color:var(--n600)"><b>${u.students}</b> students</span>
+          </div>
+        </div>
+        <div class="row gap2">
+          <button class="btn btn-sm" onclick="toast('Opening ${u.name} settings','info')">Configure</button>
+          <button class="btn btn-sm" onclick="toast('Course catalogue importer','info')">Courses</button>
+          ${u.live?`<button class="btn btn-sm" onclick="toast('${u.name} paused','warn')">Pause</button>`
+                 :`<button class="btn btn-sm btn-primary" onclick="toast('${u.name} is now live')">Go live</button>`}
+        </div>
+      </div>`).join('')}
+  </div>
+
+  <div class="rule" style="margin-top:var(--s5)">
+    ${icon('shield',18)}
+    <div><b>Adding a university takes about a week, not a rewrite.</b><br>
+      Insert the row, import the course catalogue and faculty roster, recruit ten seed mentors
+      across the five biggest first-year courses, appoint two ambassadors, and seed the feed for
+      thirty days. Everything else — auth, payments, wallet, AI, moderation — is already shared.</div>
+  </div>`;
+
+function addUni(){
+  openModal(`
+    <div class="card-head" style="padding:var(--s5)">
+      <div><h2 style="font-size:var(--t-lg)">Add a university</h2>
+        <p class="hint" style="margin-top:3px">Creates a new space with its own feed, catalogue and theme.</p></div>
+      <button class="icon-btn" data-close>${icon('x')}</button>
+    </div>
+    <div style="padding:var(--s5);display:grid;gap:var(--s4)">
+      <div class="grid2" style="gap:var(--s4)">
+        <div class="field"><label class="label">University name</label>
+          <input class="input" id="uName" placeholder="North South University"></div>
+        <div class="field"><label class="label">URL slug</label>
+          <input class="input" id="uSlug" placeholder="nsu">
+          <span class="hint">Space lives at /nsu</span></div>
+      </div>
+      <div class="field"><label class="label">Student email domains</label>
+        <input class="input" id="uDom" placeholder="northsouth.edu, student.northsouth.edu">
+        <span class="hint">Membership is granted by verified email domain — this is what keeps
+          spaces separate. Confirm these with the registrar before going live.</span></div>
+      <div class="grid2" style="gap:var(--s4)">
+        <div class="field"><label class="label">Course code format</label>
+          <input class="input" value="^[A-Z]{2,4}[ -]?[0-9]{3}$"></div>
+        <div class="field"><label class="label">Terms per year</label>
+          <select class="select"><option>Spring · Summer · Fall</option>
+            <option>Spring · Fall</option><option>Semester 1 · 2</option></select></div>
+      </div>
+      <div class="field"><label class="label">Space accent colour</label>
+        <div class="row gap2" id="swatches">
+          ${['#7c3aed','#1d4ed8','#047857','#b91c1c','#c2410c','#0e7490'].map((c,i)=>
+            `<button class="sw" data-c="${c}" style="width:34px;height:34px;border-radius:9px;
+              background:${c};border:2px solid ${i===0?'var(--n900)':'transparent'}"></button>`).join('')}
+        </div></div>
+      <div class="field"><label class="label">Settings</label>
+        <div class="row gap3" style="padding:var(--s3);background:var(--n50);border-radius:var(--r)">
+          <span class="toggle on" data-label="Inherit global settings"></span>
+          <div><div style="font-size:var(--t-sm);font-weight:640">Inherit global settings</div>
+            <div class="hint">Override any of the 122 settings for this space later.</div></div>
+        </div></div>
+    </div>
+    <div style="padding:var(--s4) var(--s5);border-top:1px solid var(--n150);display:flex;
+                gap:var(--s2);justify-content:flex-end">
+      <button class="btn" data-close>Cancel</button>
+      <button class="btn btn-primary" onclick="createUni()">Create space</button>
+    </div>`);
+  setTimeout(()=>{
+    document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('.sw').forEach(x=>x.style.borderColor='transparent');
+      b.style.borderColor='var(--n900)';});
+    wireToggles();
+  },30);
+}
+function createUni(){
+  const n=document.getElementById('uName').value||'North South University';
+  const s=document.getElementById('uSlug').value||'nsu';
+  closeModal();
+  toast('Space created: '+n);
+  setTimeout(()=>toast('Next: import the course catalogue for /'+s,'info'),1200);
+}
+
+/* --------------------- PAYMENTS --------------------- */
+V.pay=()=>`
+  <div class="between" style="flex-wrap:wrap;gap:var(--s3)">
+    <div><h1 class="h-sec">Payments</h1>
+      <p class="p-sec">Every bKash submission runs eight checks. Clean ones verify themselves;
+        you only see the exceptions.</p></div>
+    <div class="row gap2">
+      <button class="btn btn-sm" onclick="toast('bKash receipt importer opened','info')">Import receipts</button>
+      <button class="btn btn-sm" onclick="toast('Stale provisional access revoked','warn')">Expire provisional</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:var(--s5);overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Student</th><th>Course</th><th>TrxID</th><th class="num">Amount</th>
+        <th>Checks</th><th>State</th><th>Actions</th></tr></thead>
+      <tbody>${PAYMENTS.map((p,i)=>`<tr>
+        <td><div class="row gap2">${avatar(p.s,32)}<div><b>${p.s}</b>
+          <div style="font-size:var(--t-xs);color:var(--n400)">${p.u} · ${p.when}</div></div></div></td>
+        <td>${p.c}</td>
+        <td><code style="font-size:11px">${p.trx}</code>
+          <div style="font-size:10.5px;color:${p.matched?'var(--good)':'var(--warn)'}">
+            ${p.matched?'matched statement':'not in statement'}</div></td>
+        <td class="num"><b>${money(p.amt)}</b>
+          ${p.amt!==p.inv?`<div style="font-size:10.5px;color:var(--bad)">invoice ${money(p.inv)}</div>`:''}</td>
+        <td><div class="row gap1" style="flex-wrap:wrap">
+          ${p.checks.map((c,j)=>`<span class="tag ${c?'tag-good':'tag-bad'}"
+            style="padding:1px 5px;font-size:9.5px">${CHECKNAMES[j]}</span>`).join('')}</div></td>
+        <td><span class="tag ${p.st==='verified'?'tag-good':p.st==='flagged'?'tag-bad':'tag-warn'}">
+          ${p.st.replace(/_/g,' ')}</span></td>
+        <td>${p.st==='verified'?'<span style="color:var(--n400);font-size:var(--t-xs)">&mdash;</span>':''}
+          ${p.st!=='verified'?`<div class="row gap1">
+            <button class="btn btn-sm btn-primary" data-apply="Payment verified — class unlocked">Verify</button>
+            <button class="btn btn-sm" onclick="toast('Payment rejected','bad')">Reject</button></div>`:''}</td>
+      </tr>`).join('')}</tbody>
+    </table>
+  </div>
+  <div class="rule rule-warn" style="margin-top:var(--s4)">${icon('shield',18)}
+    <div><b>A TrxID can only ever be used once.</b> It is a unique index in the database, not a
+      check in the app — so a reused transaction ID is impossible to push through, even by mistake
+      at 1am in registration week.</div></div>`;
+
+/* --------------------- CASH-OUTS --------------------- */
+V.cash=()=>`
+  <h1 class="h-sec">Cash-outs</h1>
+  <p class="p-sec">Mentors request, one admin approves, a different admin sends the money.
+    Segregation of duties is enforced by the database.</p>
+  <div class="card" style="margin-top:var(--s5);overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Mentor</th><th class="num">Requested</th><th class="num">Wallet</th>
+        <th>Destination</th><th>State</th><th>Actions</th></tr></thead>
+      <tbody>${CASHOUTS.map(c=>`<tr>
+        <td><div class="row gap2">${avatar(c.m,32)}<div><b>${c.m}</b>
+          <div style="font-size:var(--t-xs);color:var(--n400)">${c.u} · ${c.sess} classes · ${c.when} ago</div>
+        </div></div></td>
+        <td class="num"><b>${money(c.amt)}</b></td>
+        <td class="num"><span style="color:var(--n500)">${money(c.avail)}</span>
+          <div style="font-size:10.5px;color:var(--n400)">withdrawable</div></td>
+        <td><code style="font-size:11px">${c.num}</code></td>
+        <td><span class="tag ${c.state==='approved'?'tag-info':'tag-warn'}">${c.state}</span>
+          ${c.approvedBy?`<div style="font-size:10px;color:var(--n400);margin-top:2px">by ${c.approvedBy}</div>`:''}</td>
+        <td>${c.state==='requested'
+          ? `<div class="row gap1"><button class="btn btn-sm btn-primary" data-apply="Cash-out approved">Approve</button>
+             <button class="btn btn-sm" onclick="toast('Cash-out rejected','bad')">Reject</button></div>`
+          : `<button class="btn btn-sm btn-primary" onclick="sodBlock()">Mark sent</button>`}</td>
+      </tr>`).join('')}</tbody>
+    </table>
+  </div>
+  <div class="rule" style="margin-top:var(--s4)">${icon('shield',18)}
+    <div><b>Try "Mark sent" on the approved row.</b> You approved it, so the database refuses to let
+      you also release it. Turning that off is a setting — but it is the control that stops one
+      person both confirming money in and sending money out.</div></div>`;
+
+function sodBlock(){
+  toast('Blocked: you approved this cash-out, so you cannot also release it','bad');
+  setTimeout(()=>toast('Segregation of duties — change it in Settings › Ops','info'),1400);
+}
+
+/* --------------------- REFUNDS --------------------- */
+V.ref=()=>`
+  <h1 class="h-sec">Refunds</h1>
+  <p class="p-sec">Money comes from unearned escrow first, then the mentor's held earnings,
+    then platform revenue. Every taka is traced on the refund record.</p>
+  <div style="margin-top:var(--s5);display:grid;gap:var(--s4)">
+    ${REFUNDS.map(r=>`<div class="card card-pad">
+      <div class="between" style="flex-wrap:wrap;gap:var(--s3)">
+        <div class="row gap3">${avatar(r.s,44)}
+          <div><div class="row gap2"><b>${r.s}</b><span class="tag tag-neutral">${r.c}</span>
+            <span class="tag ${r.state==='under_review'?'tag-warn':'tag-info'}">${r.state.replace(/_/g,' ')}</span></div>
+            <div style="font-size:var(--t-xs);color:var(--n500);margin-top:2px">
+              ${r.u} · ${r.done} of ${r.tot} classes delivered · ${r.cat.replace(/_/g,' ')}</div></div></div>
+        <div style="text-align:right"><div style="font-size:var(--t-xl);font-weight:760;
+          letter-spacing:-.03em">${money(r.amt)}</div>
+          <div style="font-size:var(--t-xs);color:var(--n400)">requested</div></div>
+      </div>
+      <p style="margin-top:var(--s4);font-size:var(--t-sm);color:var(--n700);padding:var(--s3);
+        background:var(--n50);border-radius:var(--r);border-left:3px solid var(--n300)">"${r.reason}"</p>
+      <div style="margin-top:var(--s4);padding:var(--s3);border:1px solid var(--n150);border-radius:var(--r)">
+        <div class="label" style="margin-bottom:var(--s2)">Where this refund would come from</div>
+        <div class="row gap3" style="flex-wrap:wrap">
+          <span class="tag tag-info">Escrow ${money(Math.round(r.amt*0.7))}</span>
+          <span class="tag tag-warn">Mentor held ${money(Math.round(r.amt*0.3))}</span>
+          <span class="tag tag-neutral">Platform ৳0</span>
+        </div>
+      </div>
+      ${r.note?`<p class="hint" style="margin-top:var(--s3);color:var(--warn)">⚠ ${r.note}</p>`:''}
+      <div class="row gap2" style="margin-top:var(--s4)">
+        <button class="btn btn-primary btn-sm" data-apply="Refund approved and executed">Approve refund</button>
+        <button class="btn btn-sm">Partial refund</button>
+        <button class="btn btn-sm">Refund as credit</button>
+        <span class="grow"></span>
+        <button class="btn btn-sm" onclick="toast('Refund rejected','bad')">Reject</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+
+/* --------------------- SETTINGS --------------------- */
+V.set=()=>{
+  const groups=[...new Set(SETTINGS.map(s=>s.g))];
+  return `
+  <div class="between" style="flex-wrap:wrap;gap:var(--s3)">
+    <div><h1 class="h-sec">Settings</h1>
+      <p class="p-sec">122 settings across 13 categories. Every business number in the platform
+        lives here — nothing is hard-coded. Each can be overridden per university or per course.</p></div>
+    <select class="select" style="width:220px" onchange="toast('Scope: '+this.value,'info')">
+      <option>Everywhere (global)</option><option>BRAC University only</option>
+      <option>East West University only</option></select>
+  </div>
+  <div class="row gap2" style="margin-top:var(--s4);flex-wrap:wrap">
+    <div class="search" style="max-width:280px"><input placeholder="Search settings…"
+      oninput="filterSet(this.value)"><span>${icon('search',16)}</span></div>
+    ${groups.map((g,i)=>`<span class="chip ${i===0?'chip-on':''}" onclick="jumpGrp('${g}')">${g}</span>`).join('')}
+  </div>
+  <div id="setList" style="margin-top:var(--s4);display:grid;gap:var(--s5)">
+    ${groups.map(g=>`<div class="card" data-grp="${g}">
+      <div class="card-head"><span class="card-title">${g}</span>
+        <span class="hint">${SETTINGS.filter(s=>s.g===g).length} settings</span></div>
+      ${SETTINGS.filter(s=>s.g===g).map(s=>setRow(s)).join('')}
+    </div>`).join('')}
+  </div>`;
+};
+
+function setRow(s){
+  let ctl='';
+  if(s.t==='bool'){
+    ctl=`<span class="toggle ${s.v?'on':''}" data-label="${s.l}"></span>`;
+  }else if(s.t==='enum'){
+    ctl=`<select class="select" onchange="chg('${s.k}',this.value)">
+      ${s.opts.map(o=>`<option ${o===s.v?'selected':''}>${o}</option>`).join('')}</select>`;
+  }else{
+    ctl=`<div class="row gap2"><input class="input" type="number" value="${s.v}"
+      ${s.min!=null?`min="${s.min}"`:''} ${s.max!=null?`max="${s.max}"`:''}
+      onchange="chg('${s.k}',this.value)">
+      ${s.u?`<span class="hint" style="white-space:nowrap">${s.u}</span>`:''}</div>`;
+  }
+  return `<div class="set-row" data-k="${s.k}" data-l="${s.l.toLowerCase()}">
+    <div>
+      <div class="row gap2" style="flex-wrap:wrap">
+        <b style="font-size:var(--t-sm)">${s.l}</b>
+        ${s.danger?'<span class="tag tag-bad">sensitive</span>':''}
+      </div>
+      <div class="set-key">${s.k}</div>
+      ${s.d?`<p class="hint" style="margin-top:3px">${s.d}</p>`:''}
+    </div>
+    <div>${ctl}</div>
+    <div><button class="btn btn-sm btn-ghost" onclick="toast('Reset to default','info')">reset</button></div>
+  </div>`;
+}
+function chg(k,v){toast(k+' → '+v)}
+function filterSet(q){
+  q=q.toLowerCase();
+  document.querySelectorAll('.set-row').forEach(r=>{
+    r.style.display=(!q||r.dataset.k.includes(q)||r.dataset.l.includes(q))?'':'none';});
+  document.querySelectorAll('[data-grp]').forEach(c=>{
+    const any=[...c.querySelectorAll('.set-row')].some(r=>r.style.display!=='none');
+    c.style.display=any?'':'none';});
+}
+function jumpGrp(g){
+  document.querySelector(`[data-grp="${g}"]`)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* --------------------- NAVIGATION RULES --------------------- */
+V.nav=()=>`
+  <h1 class="h-sec">Navigation rules</h1>
+  <p class="p-sec">Who can reach what. These are enforced by row-level security in the database,
+    not by hiding links — a user cannot reach another space by typing its URL.</p>
+
+  <div class="card" style="margin-top:var(--s5);padding:var(--s5)">
+    <table class="matrix">
+      <thead><tr><th>From ↓ / To →</th><th>Home</th><th>BRACU space</th><th>EWU space</th><th>Admin</th></tr></thead>
+      <tbody>
+        <tr><td>Public home</td><td>—</td><td class="yes">✓ allowed</td><td class="yes">✓ allowed</td>
+          <td class="no">✗ staff only</td></tr>
+        <tr><td>Inside BRACU</td><td class="no">✗ blocked</td><td>—</td><td class="no">✗ blocked</td>
+          <td class="no">✗ staff only</td></tr>
+        <tr><td>Inside EWU</td><td class="no">✗ blocked</td><td class="no">✗ blocked</td><td>—</td>
+          <td class="no">✗ staff only</td></tr>
+        <tr><td>Admin</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2" style="margin-top:var(--s5)">
+    <div class="card card-pad">
+      <h3 style="font-size:var(--t-md)">How it is enforced</h3>
+      <div class="wiz-step done"><span class="wiz-n">1</span>
+        <div><b style="font-size:var(--t-sm)">Membership comes from the email domain</b>
+          <p class="hint">A verified @g.bracu.ac.bd address grants BRACU membership. Nobody picks
+            their university from a dropdown.</p></div></div>
+      <div class="wiz-step done"><span class="wiz-n">2</span>
+        <div><b style="font-size:var(--t-sm)">Row-level security filters every query</b>
+          <p class="hint">Postgres itself refuses to return EWU rows to a BRACU session. The app
+            does not have to remember to filter.</p></div></div>
+      <div class="wiz-step done"><span class="wiz-n">3</span>
+        <div><b style="font-size:var(--t-sm)">No links out of the space</b>
+          <p class="hint">Inside a space there is no link to home or the other university —
+            only the account menu and sign-out.</p></div></div>
+    </div>
+
+    <div class="card card-pad">
+      <h3 style="font-size:var(--t-md)">Switches</h3>
+      ${[['Cross-space browsing','Off — BRACU and EWU cannot see each other',false],
+         ['Home reachable from a space','Off — the app is the space once signed in',false],
+         ['Cross-space mentoring','Off — needs an explicit course-equivalence mapping',false],
+         ['Alumni keep read access','On — graduates can still mentor',true]]
+        .map(([l,d,v])=>`<div class="row gap3" style="padding:var(--s3) 0;border-top:1px solid var(--n100)">
+          <span class="toggle ${v?'on':''}" data-label="${l}"></span>
+          <div><div style="font-size:var(--t-sm);font-weight:640">${l}</div>
+            <div class="hint">${d}</div></div></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="rule rule-warn" style="margin-top:var(--s5)">${icon('flag',18)}
+    <div><b>One thing worth reconsidering.</b> With home unreachable, a student who is dual-enrolled,
+      transferring, or simply wants to read your public terms has no way out except signing out.
+      Consider keeping a single link in the account menu rather than a full navigation route —
+      it costs nothing and prevents support tickets.</div></div>`;
+
+/* --------------------- USERS --------------------- */
+V.users=()=>`
+  <h1 class="h-sec">Users &amp; verification</h1>
+  <p class="p-sec">Mentors are credentialled per course, not per person. An A in CSE220 says
+    nothing about CSE221.</p>
+  <div class="card" style="margin-top:var(--s5);overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>User</th><th>Space</th><th>Level</th><th>Credential</th><th>Evidence</th><th>Actions</th></tr></thead>
+      <tbody>
+      ${[['Nafis Ahmed','ewu','L2 → L3','CSE246 · claims A · faculty SRS','Gradesheet uploaded','pending'],
+         ['Imran Kabir','bracu','L2 → L3','ENG102 · claims A- · faculty RSK','Student ID + gradesheet','pending'],
+         ['Mim Chowdhury','ewu','L3 → L4','MAT110 · screening booked','Live screening 4 Dec','screening'],
+         ['Rafi Hasan','bracu','L5','CSE220 · A · 38 classes','Verified 12 Sep','done'],
+         ['Sadia Noor','ewu','L1','—','Email verified only','student']]
+        .map(([n,u,l,c,e,st])=>`<tr>
+          <td><div class="row gap2">${avatar(n,32)}<b>${n}</b></div></td>
+          <td>${u}</td><td><span class="tag tag-neutral">${l}</span></td>
+          <td style="font-size:var(--t-xs)">${c}</td>
+          <td style="font-size:var(--t-xs);color:var(--n500)">${e}</td>
+          <td>${st==='pending'?`<div class="row gap1">
+              <button class="btn btn-sm btn-primary" data-apply="Credential approved">Approve</button>
+              <button class="btn btn-sm" onclick="toast('Sent back for more evidence','warn')">Query</button></div>`
+            :st==='screening'?`<button class="btn btn-sm">Open screening</button>`
+            :`<span style="font-size:var(--t-xs);color:var(--n400)">—</span>`}</td>
+        </tr>`).join('')}
+      </tbody></table>
+  </div>
+  <div class="rule" style="margin-top:var(--s4)">${icon('shield',18)}
+    <div><b>Plant the integrity question in every live screening.</b> Ask the candidate to help with
+      a graded assignment. A mentor who says yes is the single greatest risk to the platform, and
+      twenty minutes is cheap insurance.</div></div>`;
+
+/* --------------------- MODERATION --------------------- */
+V.mod=()=>`
+  <h1 class="h-sec">Feed moderation</h1>
+  <p class="p-sec">The filter blocks and queues; a human decides. Nothing is auto-banned.</p>
+  <div style="margin-top:var(--s5);display:grid;gap:var(--s3)">
+  ${[['Blocked message','Shahriar Islam → Farhana Sultana','ewu',
+      'whatsapp e msg diyen, number ta holo zero one eight…','Contact details, spelled out','bad'],
+     ['Upload blocked','Arif Mahmud','bracu','CSE321_Assignment2_FINAL.pdf',
+      'Classified as graded work currently being marked','bad'],
+     ['Flagged for review','Nabila Hossain','bracu',"\u0022anyone has last year\u2019s MAT216 question paper?\u0022",
+      'Possible past-paper request — needs a human','warn'],
+     ['Reported post','Unknown account','ewu','Promotional spam for an outside tutoring service',
+      'Reported by 3 students','warn']]
+    .map(([t,who,sp,content,why,tone])=>`
+    <div class="card card-pad">
+      <div class="between" style="flex-wrap:wrap;gap:var(--s2)">
+        <div class="row gap2"><span class="tag tag-${tone}">${t}</span>
+          <b style="font-size:var(--t-sm)">${who}</b>
+          <span class="tag tag-neutral">${sp}</span></div>
+        <span class="hint">auto-detected</span>
+      </div>
+      <p style="margin-top:var(--s3);padding:var(--s3);background:var(--n50);border-radius:var(--r);
+        font-size:var(--t-sm);font-family:ui-monospace,Menlo,monospace;color:var(--n700)">${content}</p>
+      <p class="hint" style="margin-top:var(--s2)">Reason: ${why}</p>
+      <div class="row gap2" style="margin-top:var(--s3)">
+        <button class="btn btn-sm btn-primary" data-apply="Upheld — strike issued">Uphold</button>
+        <button class="btn btn-sm" onclick="toast('Released — false positive recorded','info')">False positive</button>
+        <button class="btn btn-sm" onclick="toast('Escalated to the owner','warn')">Escalate</button>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div class="rule" style="margin-top:var(--s4)">${icon('flag',18)}
+    <div>Track the false-positive rate. Above about 2% and students start resenting the product —
+      at which point the filter is costing you more than the leak it prevents.</div></div>`;
+
+/* --------------------- ENROLMENTS --------------------- */
+V.enrol=()=>`
+  <h1 class="h-sec">Enrolments</h1>
+  <p class="p-sec">Trials are counted in classes. Grant extras with a reason — the ceiling of 3
+    cannot be breached by anyone.</p>
+  <div class="card" style="margin-top:var(--s5);overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Student → Mentor</th><th>Course</th><th>Trial</th><th>Classes</th>
+        <th>Money</th><th>State</th><th>Actions</th></tr></thead>
+      <tbody>
+      ${[['Mehjabin Chowdhury','Rafi Hasan','CSE220','2/2','3/8','৳2,847','active'],
+         ['Shahriar Islam','Farhana Sultana','CSE207','1/2','1/6','৳2,416','trial'],
+         ['Rumana Akter','Mim Chowdhury','MAT110','2/3','6/6','৳1,780','completed'],
+         ['Nabila Hossain','Imran Kabir','ENG102','2/2','2/8','৳1,900','active']]
+        .map(([s,m,c,t,cl,mon,st])=>`<tr>
+          <td><div class="row gap2">${avatar(s,32)}<div><b>${s}</b>
+            <div style="font-size:var(--t-xs);color:var(--n500)">→ ${m}</div></div></div></td>
+          <td>${c}</td>
+          <td><span class="tag ${t.split('/')[0]===t.split('/')[1]?'tag-neutral':'tag-brand'}">${t}</span></td>
+          <td class="num">${cl}</td><td class="num">${mon}</td>
+          <td><span class="tag ${st==='completed'?'tag-good':st==='trial'?'tag-brand':'tag-info'}">${st}</span></td>
+          <td><div class="row gap1">
+            <button class="btn btn-sm" onclick="grantTrial()">+ Trial class</button>
+            <button class="btn btn-sm" onclick="toast('Refund dialog','info')">Refund</button></div></td>
+        </tr>`).join('')}
+      </tbody></table>
+  </div>`;
+function grantTrial(){
+  toast('Blocked: trial ceiling is 3 classes','bad');
+  setTimeout(()=>toast('Raise trial.classes_max in Settings › Trial to allow more','info'),1300);
+}
+
+/* --------------------- AUDIT --------------------- */
+V.audit=()=>`
+  <h1 class="h-sec">Audit log</h1>
+  <p class="p-sec">Every money movement, approval and settings change, with who did it and why.
+    This is the evidence you produce if a mentor disputes a payout.</p>
+  <div class="card" style="margin-top:var(--s5);overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th><th class="num">Amount</th><th>Reason</th></tr></thead>
+      <tbody>${AUDIT.map(a=>`<tr>
+        <td style="font-size:var(--t-xs);color:var(--n500);white-space:nowrap">${a.when} ago</td>
+        <td style="font-size:var(--t-sm)">${a.w}</td>
+        <td><code style="font-size:11px;color:var(--info)">${a.a}</code></td>
+        <td style="font-size:var(--t-sm)">${a.t}</td>
+        <td class="num">${a.amt||'—'}</td>
+        <td style="font-size:var(--t-xs);color:var(--n600)">${a.r}</td>
+      </tr>`).join('')}</tbody></table>
+  </div>
+  <div class="rule" style="margin-top:var(--s4)">${icon('clock',18)}
+    <div>The ledger is append-only. A mistake is corrected by posting a reversing transaction,
+      never by editing a row — so this log is complete by construction.</div></div>`;
+
+/* ===================== ROUTER ===================== */
+function go(k){
+  document.querySelectorAll('.side-item').forEach(b=>b.classList.toggle('on',b.dataset.go===k));
+  document.getElementById('view').innerHTML=V[k]();
+  window.scrollTo({top:0,behavior:'instant'});
+  wireFeed(); wireToggles();
+  document.getElementById('side').classList.remove('open');
+}
+document.querySelectorAll('.side-item').forEach(b=>b.onclick=()=>go(b.dataset.go));
+go('dash');
+
+function openModal(html){
+  const m=document.getElementById('modal'); m.innerHTML=html; m.classList.remove('hide');
+  const sc=document.createElement('div'); sc.className='scrim'; sc.onclick=closeModal;
+  document.body.appendChild(sc);
+  m.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);
+}
+function closeModal(){document.getElementById('modal').classList.add('hide');
+  document.querySelector('.scrim')?.remove();}
+
+function runJobs(btn){
+  btn.textContent='Running…';
+  setTimeout(()=>{btn.textContent='Run scheduled jobs';
+    toast('14 classes settled · 1 provisional expired · all invariants hold');},900);
+}
+if(window.innerWidth<=900) document.getElementById('burger').style.display='grid';
+</script>
+</body>
+</html>
