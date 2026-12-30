@@ -1,6 +1,6 @@
 # Amusing Mentor
 
-A tutoring marketplace for East West University and BRAC University students. Students find senior students who passed a course and join a free trial. Tutors are verified by grade sheet. Payments are held by the platform until a course is completed.
+A tutoring marketplace for East West University and BRAC University students. Students find senior students who passed a course and join a free trial. Tutors are verified by grade sheet. Payments are held by the platform and released class by class.
 
 ## Stack
 
@@ -54,13 +54,17 @@ Connect this repository to the Vercel project (Project Settings, Git) so each pu
 
 - Only courses with a verified grade of A- or better can be offered (setting `min_grade_to_tutor`).
 - Chat, bios, descriptions, reviews and requests reject phone numbers, emails, outside links and off-platform payment requests.
-- Payments: submitted, verified, held, then released or refunded by an admin.
+- Payments: submitted, verified and held. Courses with a class count then pay the tutor class by class.
 - Quizzes: correct answers are never sent to students; they appear after the quiz closes.
+
+## Update of 30 December 2026
+
+Interactive 3D glass objects, study timer, progress, scores and badges, activity records for students and tutors, a course library for each campus, and a quick helper with fixed answers.
+
+## Update of 28 December 2026
+
+Separate EWU and BRACU campuses, bottom bar, community answers, matched feed, tutor offers, single-topic courses, trials counted in classes, payment in two halves, class page with attendance and feedback, class-by-class tutor pay, withdrawals, refunds, ratings by course, strikes and bans. **Read `docs/INSTALL.md` before deploying.**
 
 ## Not built yet
 
-Automatic recording and attendance, a payouts record, a posting feed, AI answers in the help desk, notes and assignment upload, email notifications, a dark/light theme.
-
-## Before launch
-
-Update `src/privacy.html` and `src/terms.html` to mention chat logs, blocked messages, complaint evidence and quizzes.
+Automatic recording and email notifications (both need an outside service), and limiting a staff member to one university.
